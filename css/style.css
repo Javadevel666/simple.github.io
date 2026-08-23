@@ -1243,11 +1243,12 @@ footer img { /* Иконки соцсетей в подвале */
 /* Очень маленькие мобильные устройства (до 320px) */
 @media (max-width: 320px) {
   header {
+    position: relative !important;
     padding: 8px 10px !important;
     display: flex !important;
     flex-wrap: wrap !important;
     justify-content: flex-start !important;
-    align-items: flex-start !important;
+    align-items: center !important;
     align-content: flex-start !important;
     gap: 0 !important;
   }
