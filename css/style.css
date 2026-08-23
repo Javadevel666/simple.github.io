@@ -92,6 +92,41 @@ header .header-icons img { /* Иконки в шапке */
   height: 24px; /* Фиксированная высота */
 }
 
+/* Кнопка "Бургер" (скрыта на десктопе) */
+.burger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1000;
+}
+
+.burger-menu span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #4C5866;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.burger-menu.active span:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+
+.burger-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-menu.active span:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
+}
+
 /* Общие стили секций */
 section { /* Каждая секция страницы */
   padding: 130px 165px; /* Внутренние отступы: 80px сверху/снизу, 60px по бокам */
@@ -349,6 +384,402 @@ img { /* Все изображения на странице */
   max-width: 350px; /* Ограничение максимальной ширины */
 }
 
+/* ============================================
+   АДАПТИВНАЯ ВЕРСТКА
+   ============================================ */
+
+/* Планшеты (до 1024px) */
+@media (max-width: 1024px) {
+  header {
+    padding: 20px 40px;
+    gap: 20px;
+  }
+
+  header nav {
+    margin-left: auto;
+  }
+
+  header nav ul {
+    gap: 30px;
+  }
+
+  header nav a {
+    font-size: 16px;
+  }
+
+  header .header-icons {
+    margin-left: 30px;
+    gap: 20px;
+  }
+
+  section {
+    padding: 80px 40px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .hero {
+    gap: 60px;
+  }
+
+  .hero-image img {
+    max-width: 600px;
+  }
+
+  .samples {
+    padding: 60px 40px;
+  }
+
+  .samples-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .products {
+    padding: 60px 40px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .product-card {
+    padding: 15px;
+  }
+
+  .product-card h2 {
+    font-size: 24px;
+  }
+
+  .sketchbook-content {
+    gap: 20px;
+  }
+
+  .sketchbook-text {
+    flex: 0 0 300px;
+    max-width: 300px;
+  }
+
+  footer {
+    padding: 25px 40px;
+  }
+}
+
+/* Мобильные устройства (до 768px) */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  header .logo {
+    max-width: 120px;
+  }
+
+  header nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  header nav ul {
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  header nav a {
+    font-size: 14px;
+  }
+
+  header .header-icons {
+    margin-left: auto;
+    gap: 15px;
+  }
+
+  header .header-icons img {
+    width: 20px;
+    height: 20px;
+  }
+
+  section {
+    padding: 50px 20px;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .btn-outline {
+    padding: 15px 40px;
+    font-size: 16px;
+  }
+
+  .link-arrow {
+    font-size: 16px;
+  }
+
+  .link-arrow img {
+    width: 20px !important;
+  }
+
+  .hero {
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-image {
+    justify-content: center;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+
+  .samples {
+    padding: 40px 20px;
+  }
+
+  .samples-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 40px;
+  }
+
+  .sample-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .sample-item img {
+    height: auto;
+    max-width: 200px;
+  }
+
+  .sample-info {
+    padding: 0 15px 15px;
+  }
+
+  .quality-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .quality-text {
+    max-width: 100%;
+  }
+
+  .products {
+    padding: 40px 20px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-card {
+    padding: 15px;
+  }
+
+  .product-card h2 {
+    font-size: 22px;
+  }
+
+  .product-card .tirage {
+    font-size: 13px;
+  }
+
+  .product-card p {
+    font-size: 14px;
+  }
+
+  .partners-list {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .partners-list img {
+    max-height: 80px;
+  }
+
+  .sketchbook-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .sketchbook-text {
+    flex: none;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .sketchbook-image img {
+    border-radius: 8px;
+  }
+
+  footer {
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  footer .footer-left {
+    align-items: center;
+  }
+
+  footer .logo {
+    max-width: 120px;
+  }
+
+  footer ul {
+    justify-content: center;
+  }
+
+  footer img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Маленькие мобильные устройства (до 480px) */
+@media (max-width: 480px) {
+  header {
+    padding: 12px 15px;
+  }
+
+  header .logo {
+    max-width: 100px;
+  }
+
+  header nav ul {
+    gap: 15px;
+  }
+
+  header nav a {
+    font-size: 13px;
+  }
+
+  header .header-icons {
+    gap: 12px;
+  }
+
+  header .header-icons img {
+    width: 18px;
+    height: 18px;
+  }
+
+  section {
+    padding: 40px 15px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 13px;
+  }
+
+  .btn-outline {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+
+  .hero {
+    gap: 30px;
+  }
+
+  .samples {
+    padding: 30px 15px;
+  }
+
+  .sample-item b {
+    font-size: 16px;
+  }
+
+  .sample-item p {
+    font-size: 14px;
+  }
+
+  .products {
+    padding: 30px 15px;
+  }
+
+  .product-card {
+    padding: 12px;
+  }
+
+  .product-card h2 {
+    font-size: 20px;
+  }
+
+  .product-card img {
+    margin-bottom: 15px;
+  }
+
+  .partners-list {
+    gap: 15px;
+  }
+
+  .partners-list img {
+    max-height: 60px;
+  }
+
+  .sketchbook-content {
+    gap: 20px;
+  }
+
+  footer {
+    padding: 15px;
+  }
+
+  footer .logo {
+    max-width: 100px;
+  }
+
+  footer img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 .sketchbook-image { /* Изображение скетчбука */
   flex: 1; /* Вторая половина */
 }
@@ -411,4 +842,691 @@ footer img { /* Иконки соцсетей в подвале */
   height: 28px; /* Фиксированный размер */
   margin: 0; /* Без отступов */
   filter: brightness(0) invert(1); /* Белые иконки на тёмном фоне */
+}
+
+/* ============================================
+   АДАПТИВНАЯ ВЕРСТКА
+   ============================================ */
+
+/* Планшеты (до 1024px) */
+@media (max-width: 1024px) {
+  header {
+    padding: 20px 40px;
+    gap: 20px;
+  }
+
+  header nav {
+    margin-left: auto;
+  }
+
+  header nav ul {
+    gap: 30px;
+  }
+
+  header nav a {
+    font-size: 16px;
+  }
+
+  header .header-icons {
+    margin-left: 30px;
+    gap: 20px;
+  }
+
+  section {
+    padding: 80px 40px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .hero {
+    gap: 60px;
+  }
+
+  .hero-image img {
+    max-width: 600px;
+  }
+
+  .samples {
+    padding: 60px 40px;
+  }
+
+  .samples-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .products {
+    padding: 60px 40px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .product-card {
+    padding: 15px;
+  }
+
+  .product-card h2 {
+    font-size: 24px;
+  }
+
+  .sketchbook-content {
+    gap: 20px;
+  }
+
+  .sketchbook-text {
+    flex: 0 0 300px;
+    max-width: 300px;
+  }
+
+  footer {
+    padding: 25px 40px;
+  }
+}
+
+/* Мобильные устройства (до 768px) */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  header .logo {
+    max-width: 120px;
+  }
+
+  header nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  header nav ul {
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  header nav a {
+    font-size: 14px;
+  }
+
+  header .header-icons {
+    margin-left: auto;
+    gap: 15px;
+  }
+
+  header .header-icons img {
+    width: 20px;
+    height: 20px;
+  }
+
+  section {
+    padding: 50px 20px;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .btn-outline {
+    padding: 15px 40px;
+    font-size: 16px;
+  }
+
+  .link-arrow {
+    font-size: 16px;
+  }
+
+  .link-arrow img {
+    width: 20px !important;
+  }
+
+  .hero {
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-image {
+    justify-content: center;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+
+  .samples {
+    padding: 40px 20px;
+  }
+
+  .samples-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 40px;
+  }
+
+  .sample-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .sample-item img {
+    height: auto;
+    max-width: 200px;
+  }
+
+  .sample-info {
+    padding: 0 15px 15px;
+  }
+
+  .quality-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .quality-text {
+    max-width: 100%;
+  }
+
+  .products {
+    padding: 40px 20px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-card {
+    padding: 15px;
+  }
+
+  .product-card h2 {
+    font-size: 22px;
+  }
+
+  .product-card .tirage {
+    font-size: 13px;
+  }
+
+  .product-card p {
+    font-size: 14px;
+  }
+
+  .partners-list {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .partners-list img {
+    max-height: 80px;
+  }
+
+  .sketchbook-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .sketchbook-text {
+    flex: none;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .sketchbook-image img {
+    border-radius: 8px;
+  }
+
+  footer {
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  footer .footer-left {
+    align-items: center;
+  }
+
+  footer .logo {
+    max-width: 120px;
+  }
+
+  footer ul {
+    justify-content: center;
+  }
+
+  footer img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Маленькие мобильные устройства (до 480px) */
+@media (max-width: 480px) {
+  header {
+    padding: 12px 15px;
+  }
+
+  header .logo {
+    max-width: 100px;
+  }
+
+  header nav ul {
+    gap: 15px;
+  }
+
+  header nav a {
+    font-size: 13px;
+  }
+
+  header .header-icons {
+    gap: 12px;
+  }
+
+  header .header-icons img {
+    width: 18px;
+    height: 18px;
+  }
+
+  section {
+    padding: 40px 15px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 13px;
+  }
+
+  .btn-outline {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+
+  .hero {
+    gap: 30px;
+  }
+
+  .samples {
+    padding: 30px 15px;
+  }
+
+  .sample-item b {
+    font-size: 16px;
+  }
+
+  .sample-item p {
+    font-size: 14px;
+  }
+
+  .products {
+    padding: 30px 15px;
+  }
+
+  .product-card {
+    padding: 12px;
+  }
+
+  .product-card h2 {
+    font-size: 20px;
+  }
+
+  .product-card img {
+    margin-bottom: 15px;
+  }
+
+  .partners-list {
+    gap: 15px;
+  }
+
+  .partners-list img {
+    max-height: 60px;
+  }
+
+  .sketchbook-content {
+    gap: 20px;
+  }
+
+  footer {
+    padding: 15px;
+  }
+
+  footer .logo {
+    max-width: 100px;
+  }
+
+  footer img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Очень маленькие мобильные устройства (до 320px) */
+@media (max-width: 320px) {
+  header {
+    padding: 8px 10px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    align-content: flex-start !important;
+    gap: 0 !important;
+  }
+
+  header .logo {
+    width: 100% !important;
+    max-width: none !important;
+    order: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-bottom: 8px !important;
+    margin-left: 0 !important;
+    padding: 0 90px !important;
+    box-sizing: border-box !important;
+  }
+
+  header .logo img {
+    max-width: 100px !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  /* Показываем кнопку бургер только на 320px */
+  .burger-menu {
+    display: flex !important;
+    order: 2 !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .burger-menu span {
+    height: 2px !important;
+  }
+
+  .burger-menu.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg) !important;
+  }
+
+  .burger-menu.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg) !important;
+  }
+
+  header .header-icons {
+    order: 3 !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    gap: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  header .header-icons img {
+    width: 16px;
+    height: 16px;
+  }
+
+  header nav {
+    order: 4;
+    width: 100%;
+    margin-top: 0;
+    margin-left: 0;
+    background: white;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    z-index: 999;
+  }
+
+  header nav.active {
+    max-height: 300px;
+    padding: 15px 0;
+  }
+
+  header nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+  }
+
+  header nav a {
+    font-size: 14px;
+    padding: 5px 0;
+    display: block;
+  }
+
+  section {
+    padding: 20px 10px;
+  }
+
+  h1 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-size: 18px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .btn-outline {
+    padding: 10px 15px;
+    font-size: 12px;
+    width: 100%;
+    text-align: center;
+    display: block;
+  }
+
+  .link-arrow {
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .link-arrow img {
+    width: 14px !important;
+  }
+
+  .hero {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 10px;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .hero-image {
+    justify-content: center;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+
+  .samples {
+    padding: 20px 10px;
+  }
+
+  .samples-grid {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .sample-item {
+    flex-direction: row;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .sample-item img {
+    width: 80px;
+    height: auto;
+    max-width: none;
+  }
+
+  .sample-item b {
+    font-size: 12px;
+  }
+
+  .sample-item p {
+    font-size: 11px;
+  }
+
+  .sample-info {
+    padding: 0;
+    text-align: left;
+  }
+
+  .quality-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .quality-text {
+    max-width: 100%;
+  }
+
+  .quality-text h2 {
+    font-size: 16px;
+  }
+
+  .quality-text p {
+    font-size: 11px;
+  }
+
+  .products {
+    padding: 20px 10px;
+  }
+
+  .products-grid {
+    gap: 12px;
+  }
+
+  .product-card {
+    padding: 10px;
+  }
+
+  .product-card h2 {
+    font-size: 16px;
+  }
+
+  .product-card .tirage {
+    font-size: 11px;
+  }
+
+  .product-card p {
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+
+  .product-card img {
+    margin-bottom: 10px;
+    border-radius: 6px;
+  }
+
+  .partners-list {
+    gap: 10px;
+  }
+
+  .partners-list img {
+    max-height: 50px;
+  }
+
+  .sketchbook {
+    padding: 25px 12px;
+  }
+
+  .sketchbook-content {
+    gap: 15px;
+  }
+
+  .sketchbook-text h2 {
+    font-size: 18px;
+  }
+
+  .sketchbook-text p {
+    font-size: 12px;
+  }
+
+  .sketchbook-image img {
+    border-radius: 6px;
+  }
+
+  footer {
+    padding: 12px;
+    gap: 15px;
+  }
+
+  footer .logo {
+    max-width: 80px;
+  }
+
+  footer ul {
+    gap: 15px;
+  }
+
+  footer img {
+    width: 18px;
+    height: 18px;
+  }
 }

@@ -16,11 +16,17 @@
 <body>
 <main>
     <header>
-        
         <div class="logo">
             <img src="images/logo.png" alt="логотип сайта">
         </div>
-            <nav>
+        
+        <button class="burger-menu" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <nav>
             <ul>
                 <li><a href="#">Продукция</a></li>
                 <li><a href="#">Материалы</a></li>
@@ -152,6 +158,37 @@
             </ul>
         </div>
     </footer>
-</main>   
+</main>
+
+<script>
+    // Бургер-меню для мобильной версии
+    const burgerMenu = document.querySelector('.burger-menu');
+    const nav = document.querySelector('header nav');
+
+    if (burgerMenu) {
+        burgerMenu.addEventListener('click', function() {
+            this.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Закрытие меню при клике на ссылку
+        const navLinks = document.querySelectorAll('header nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                burgerMenu.classList.remove('active');
+                nav.classList.remove('active');
+            });
+        });
+
+        // Закрытие меню при клике вне его области
+        document.addEventListener('click', function(event) {
+            const isClickInsideMenu = burgerMenu.contains(event.target) || nav.contains(event.target);
+            if (!isClickInsideMenu && nav.classList.contains('active')) {
+                burgerMenu.classList.remove('active');
+                nav.classList.remove('active');
+            }
+        });
+    }
+</script>
 </body>
 </html>
